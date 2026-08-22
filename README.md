@@ -5,9 +5,9 @@
 
 ## Dependencies
 The following tools are required to build the project:
-- `git`
-- `rsync`
 - `make`
+- `dpkg-dev`
+- `curl`
 
 Ensure these tools are installed on your system before starting the build process.
 
@@ -17,15 +17,19 @@ Ensure these tools are installed on your system before starting the build proces
    git clone <repository URL>
    cd elementary-xfce-minios
    ```
-2. Verify that all dependencies are installed:
+2. Verify that all build dependencies are installed:
    ```bash
-   make check-deps
-   ```
+    make check-deps
+    ```
+    The command reports missing Debian `Build-Depends` but does not install them.
 3. Build the project:
-   ```bash
-   make build
-   ```
-   All build artifacts will be located in the `build/` directory.
+    ```bash
+    make build
+    ```
+    The upstream `v0.22` release archive is stored unchanged as
+    `build/elementary-xfce_0.22.orig.tar.gz`; all MiniOS changes are included
+    in the Debian source package. All build artifacts will be located in the
+    `build/` directory.
 
 ## Makefile Usage Examples
 - **Build the project:**

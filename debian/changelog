@@ -1,3 +1,10 @@
+elementary-xfce (0.22-2) unstable; urgency=medium
+
+  * Keep the upstream orig tarball unmodified.
+  * Apply MiniOS icons during the Debian package build.
+
+ -- crims0n <crims0n@minios.dev>  Sat, 22 Aug 2026 22:30:54 +0300
+
 elementary-minios (0.22-1) unstable; urgency=medium
 
   * New upstream version 0.22

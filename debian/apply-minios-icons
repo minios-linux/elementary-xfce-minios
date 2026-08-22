@@ -1,0 +1,82 @@
+#!/bin/sh
+
+set -eu
+
+root=$(pwd)
+
+lnsvg() {
+	if [ -f "$1" ]; then
+		rm -f "$2"
+		ln -s "$1" "$2"
+	fi
+}
+
+cp -a debian/minios-icons/elementary-xfce/. elementary-xfce/
+
+find "$root/elementary-xfce/apps" -type d -regex '.*/[0-9]+$' | while IFS= read -r folder; do
+	cd "$folder"
+	if [ -f baobab.svg ]; then
+		lnsvg baobab.svg org.gnome.baobab.svg
+	elif [ -f org.gnome.baobab.svg ]; then
+		lnsvg org.gnome.baobab.svg baobab.svg
+	fi
+	size=$(basename "$folder")
+	lnsvg "../../places/$size/distributor-logo-minios.svg" org.xfce.panel.applicationsmenu.svg
+	lnsvg usb-creator-gtk.svg minios-installer.svg
+	lnsvg driveutility.svg mintstick.svg
+	lnsvg menulibre.svg minios-configurator.svg
+	lnsvg accessories-calculator.svg galculator.svg
+	lnsvg internet-mail.svg emblem-mail.svg
+	lnsvg preferences-system-power.svg laptop-mode-tools.svg
+	lnsvg pdfshuffler.svg com.github.jeromerobert.pdfarranger.svg
+	lnsvg pdfshuffler.svg pdfarranger.svg
+	lnsvg pdfshuffler.svg pdfmod.svg
+	lnsvg utilities-terminal.svg guake.svg
+	lnsvg libreoffice-draw.svg drawio.svg
+	lnsvg "../../status/$size/sync-synchronizing.svg" grsync.svg
+	lnsvg "../../devices/$size/drive-harddisk.svg" gsmartcontrol.svg
+	lnsvg utilities-system-monitor.svg qps.svg
+	lnsvg web-browser.svg falkon.svg
+	lnsvg "../../actions/$size/edit-paste.svg" qlipper.svg
+	lnsvg usb-receiver.svg unetbootin.svg
+	lnsvg application-x-firmware.svg hardinfo.svg
+	lnsvg application-x-firmware.svg lshw-gtk.svg
+	lnsvg "../../devices/$size/fingerprint.svg" org.gtkhash.gtkhash.svg
+	lnsvg dialog-password.svg gpa.svg
+	lnsvg "../../actions/$size/system-lock-screen.svg" keepassxc.svg
+	lnsvg "../../status/$size/security-high.svg" zuluCrypt.svg
+	lnsvg org.xfce.ristretto.svg ristretto.svg
+	lnsvg system-file-manager.svg Thunar.svg
+	lnsvg "../../devices/$size/fingerprint.svg" gtkhash.svg
+	lnsvg "../../categories/$size/preferences-system-notifications.svg" xfce4.notifyd.svg
+	lnsvg org.xfce.panel.svg xfce4-panel.svg
+	lnsvg preferences-system-power.svg xfce4-power-manager-settings.svg
+	lnsvg org.xfce.screenshooter.svg applets-screenshooter.svg
+	lnsvg session-properties.svg xfce4-session.svg
+	lnsvg preferences-system-notifications.svg xfce4-notifyd.svg
+	lnsvg preferences-system-windows.svg xfwm4.svg
+	lnsvg preferences-desktop-effects.svg wmtweaks.svg
+	lnsvg org.xfce.workspaces.svg xfce4-workspaces.svg
+	lnsvg org.wireshark.Wireshark.svg wireshark.svg
+	lnsvg org.xfce.panel.whiskermenu.svg xfce4-whiskermenu.svg
+	lnsvg menu-editor.svg xfce4-menueditor.svg
+	lnsvg hardinfo.svg hardinfo2.svg
+done
+
+find "$root/elementary-xfce/actions" -type d -regex '.*/[0-9]+$' | while IFS= read -r folder; do
+	cd "$folder"
+	lnsvg view-grid-symbolic.svg view-list.svg
+	lnsvg view-dual-symbolic.svg view-preview.svg
+	lnsvg view-compact-symbolic.svg view-list-text.svg
+	lnsvg view-list-symbolic.svg view-list-detalis.svg
+done
+
+find "$root/elementary-xfce/places" -type d -regex '.*/[0-9]+$' | while IFS= read -r folder; do
+	cd "$folder"
+	lnsvg distributor-logo-minios.svg distributor-logo.svg
+done
+
+for size in 16 24 32 48 64 96 128 symbolic; do
+	cd "$root/elementary-xfce/mimetypes/$size"
+	lnsvg office-database.svg application-x-sb.svg
+done
