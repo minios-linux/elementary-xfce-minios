@@ -9,7 +9,7 @@ SCRIPT_DIR := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 BUILD_DIR := $(SCRIPT_DIR)/build
 ELEMENTARY_XFCE := $(BUILD_DIR)/elementary-xfce
 MINIOS_ICONS := $(SCRIPT_DIR)/minios-icons
-UPSTREAM_VERSION := 0.22
+UPSTREAM_VERSION := 0.23
 UPSTREAM_ARCHIVE := $(BUILD_DIR)/elementary-xfce_$(UPSTREAM_VERSION).orig.tar.gz
 UPSTREAM_ARCHIVE_URL := https://github.com/shimmerproject/elementary-xfce/archive/refs/tags/v$(UPSTREAM_VERSION).tar.gz
 

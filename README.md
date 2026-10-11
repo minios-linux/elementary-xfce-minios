@@ -26,8 +26,8 @@ Ensure these tools are installed on your system before starting the build proces
     ```bash
     make build
     ```
-    The upstream `v0.22` release archive is stored unchanged as
-    `build/elementary-xfce_0.22.orig.tar.gz`; all MiniOS changes are included
+    The upstream `v0.23` release archive is stored unchanged as
+    `build/elementary-xfce_0.23.orig.tar.gz`; all MiniOS changes are included
     in the Debian source package. All build artifacts will be located in the
     `build/` directory.
 

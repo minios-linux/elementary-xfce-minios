@@ -1,3 +1,18 @@
+elementary-xfce (0.23-0minios1) unstable; urgency=medium
+
+  * Update to upstream release 0.23.
+  * Give scalable icon directories explicit size ranges to avoid oversized
+    toolbar and avatar SVGs with GTK integer HiDPI rendering.
+  * Add metadata regressions and a real GTK icon lookup validation gate.
+
+ -- crims0n <crims0n@minios.dev>  Sun, 11 Oct 2026 02:49:32 +0300
+
+elementary-xfce (0.22-2minios1) unstable; urgency=medium
+
+  * Identify MiniOS packaging changes with the standard minios suffix.
+
+ -- crims0n <crims0n@minios.dev>  Fri, 09 Oct 2026 18:24:17 +0300
+
 elementary-xfce (0.22-2) unstable; urgency=medium
 
   * Keep the upstream orig tarball unmodified.

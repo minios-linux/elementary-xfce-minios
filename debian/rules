@@ -14,6 +14,7 @@ override_dh_auto_install:
 	sed -i "s/Xfce/MiniOS/g" elementary-minios/index.theme
 	sed -i "s/Xfce/MiniOS/g" elementary-minios-dark/index.theme
 	sed -i "s/elementary-xfce/elementary-minios/g" elementary-minios-dark/index.theme
+	python3 debian/fix-hidpi-icons.py elementary-minios/index.theme elementary-minios-dark/index.theme
 	cp -r elementary-minios debian/elementary-minios-icon-theme/usr/share/icons
 	cp -r elementary-minios-dark debian/elementary-minios-icon-theme/usr/share/icons
 
@@ -24,4 +25,9 @@ override_dh_install:
 	find debian/ -name README.md -delete
 
 override_dh_auto_test:
-	@echo "Skipping all test steps"
+	python3 debian/tests/test-icon-ranges.py
+
+# Explicit GTK/Xvfb development gate; these tools are not package dependencies.
+.PHONY: check-icon-hidpi
+check-icon-hidpi:
+	xvfb-run -a python3 debian/tests/icon-hidpi.py debian/elementary-minios-icon-theme/usr/share/icons
